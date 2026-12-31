@@ -1,4 +1,4 @@
-
+from flask_cors import CORS
 from flask import (
     Flask, render_template, request,
     redirect, url_for, session, flash, jsonify
@@ -20,6 +20,7 @@ from database import (
 
 
 app = Flask(__name__)
+CORS(app, supports_credentials=True)
 
 # Session security
 app.secret_key = secrets.token_hex(32)
@@ -251,6 +252,40 @@ def api_medical_history():
 
     return jsonify({
         "medical_history": [dict(record) for record in records]
+    }), 200
+@app.route("/api/appointments", methods=["GET"])
+@login_required
+def api_appointments():
+    patient_id = session["patient_id"]
+    appointments = get_appointments(patient_id)
+
+    return jsonify({
+        "appointments": [dict(appointment) for appointment in appointments]
+    }), 200
+@app.route("/api/notifications", methods=["GET"])
+@login_required
+def api_notifications():
+    patient_id = session["patient_id"]
+    notifications = get_notifications(patient_id)
+
+    return jsonify({
+        "notifications": [dict(n) for n in notifications]
+    }), 200
+
+
+@app.route("/api/prescriptions", methods=["GET"])
+@login_required
+def api_prescriptions():
+    patient_id = session["patient_id"]
+    appointments = get_appointments(patient_id)
+
+    prescriptions = []
+    for appointment in appointments:
+        records = get_prescriptions(appointment["id"])
+        prescriptions.extend([dict(p) for p in records])
+
+    return jsonify({
+        "prescriptions": prescriptions
     }), 200
 @app.route("/medical-history")
 @login_required
