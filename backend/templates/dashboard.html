@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | OncoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Welcome to OncoCare</h1>
+    <p>Your healthcare journey, organized in one place.</p>
+</div>
+
+<div class="card">
+    <h3>Hello, {{ patient.name if patient else "Patient" }}!</h3>
+    <p>Welcome to your personal healthcare dashboard.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>📋 Medical History</h3>
+        <p>View your available medical records and history.</p>
+        <a href="{{ url_for('medical_history') }}" class="btn">
+            View History
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>📅 Appointments</h3>
+        <p>Keep track of your upcoming appointments.</p>
+        <a href="{{ url_for('appointments') }}" class="btn">
+            View Appointments
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>🔔 Notifications</h3>
+        <p>Stay updated with important notifications.</p>
+        <a href="{{ url_for('notifications') }}" class="btn">
+            View Notifications
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>🤖 AI Assistant</h3>
+        <p>Understand and organize information provided by your doctor.</p>
+        <a href="{{ url_for('ai_assistant') }}" class="btn">
+            Open Assistant
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
+

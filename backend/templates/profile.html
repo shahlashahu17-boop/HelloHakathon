@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | OncoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>My Profile</h1>
+    <p>View your personal information.</p>
+</div>
+
+<div class="card profile-card">
+
+    <div class="profile-avatar">👤</div>
+
+    <h2>{{ patient.name if patient else "Patient Name" }}</h2>
+    <p class="profile-subtitle">Patient Information</p>
+
+    <div class="profile-details">
+
+        <div class="detail-item">
+            <span>Patient ID</span>
+            <strong>{{ patient.patient_id if patient else "Not available" }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Email</span>
+            <strong>{{ patient.email if patient else "Not available" }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Phone</span>
+            <strong>{{ patient.phone if patient else "Not available" }}</strong>
+        </div>
+
+        <div class="detail-item">
+            <span>Date of Birth</span>
+            <strong>{{ patient.date_of_birth if patient else "Not available" }}</strong>
+        </div>
+
+    </div>
+
+    <p class="profile-note">
+        If any information needs correction, please contact your healthcare provider.
+    </p>
+
+</div>
+
+{% endblock %}
